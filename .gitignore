@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.npz
+.image-similarity-cache/
+similar-images-report.html
+.DS_Store
