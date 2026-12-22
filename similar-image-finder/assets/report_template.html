@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相似图片搜索报告</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --text: #1e2329;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 28px;
+  }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  .sub { color: var(--muted); font-size: 12px; }
+  main { max-width: 1400px; margin: 0 auto; padding: 24px 28px 48px; }
+  .query-panel {
+    display: flex; gap: 18px; align-items: center;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px; margin-bottom: 20px;
+  }
+  .query-img {
+    width: 132px; height: 132px; object-fit: contain;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  }
+  .query-info { min-width: 0; }
+  .query-info .label { color: var(--muted); font-size: 12px; }
+  .query-info .path {
+    font-family: Consolas, "Courier New", monospace; font-size: 13px;
+    word-break: break-all; margin: 4px 0;
+  }
+  .query-info .summary { margin-top: 10px; font-size: 13px; }
+  .query-info .summary b { color: var(--accent); }
+  .grid {
+    display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+  }
+  .thumb {
+    height: 190px; background: #f0f1f3; display: flex;
+    align-items: center; justify-content: center; overflow: hidden;
+  }
+  .thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .no-thumb { color: var(--muted); }
+  .body { padding: 12px 14px 14px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .rank { color: var(--muted); font-weight: 600; font-size: 12px; }
+  .score { color: var(--accent); font-weight: 700; font-size: 16px; }
+  .bar { height: 5px; background: var(--line); border-radius: 99px; margin: 8px 0 10px; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  .path {
+    font-family: Consolas, "Courier New", monospace; font-size: 12px;
+    word-break: break-all; min-height: 36px;
+  }
+  .meta { color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .actions { margin-top: 10px; display: flex; gap: 14px; }
+  .actions a { color: var(--accent); text-decoration: none; font-size: 12px; }
+  .actions a:hover { text-decoration: underline; }
+  .empty { color: var(--muted); }
+  footer { color: var(--muted); font-size: 11px; text-align: center; padding: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>相似图片搜索报告</h1>
+  <div class="sub">纹理优先 · 颜色辅助 · 按相似度降序</div>
+</header>
+<main>
+  <section class="query-panel">
+    {{QUERY_HTML}}
+    <div class="query-info">
+      <div class="label">查询图片 · {{QUERY_SIZE}}</div>
+      <div class="path">{{QUERY_PATH}}</div>
+      <div class="summary">{{SUMMARY_HTML}}</div>
+    </div>
+  </section>
+  <section class="grid">
+{{RESULTS_HTML}}
+  </section>
+</main>
+<footer>生成于 {{TIMESTAMP}} · 点击「打开原文件」使用本地关联程序查看</footer>
+</body>
+</html>
